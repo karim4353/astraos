@@ -1,0 +1,27 @@
+name: QEMU Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install QEMU
+        run: sudo apt-get install -y qemu-system-x86
+      - name: Run Smoke Test
+        run: ./tests/qemu/boot-smoke-test.py
+      - name: Run Syscall Tests
+        run: ./tests/qemu/syscall-test.py
+      - name: Run Thread Tests
+        run: ./tests/qemu/thread-test.py
+      - name: Archive Test Logs
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: test-logs
+          path: tests/qemu/*.log

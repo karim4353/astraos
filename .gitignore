@@ -1,0 +1,27 @@
+ # Build artifacts
+build/
+*.o
+*.elf
+*.img
+*.iso
+*.bin
+
+# Toolchain
+toolchain/
+
+# Temp files
+*.tmp
+*.swp
+*.bak
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Dependencies
+lib/*
+!lib/.gitkeep

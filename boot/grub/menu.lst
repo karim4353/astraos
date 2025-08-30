@@ -1,0 +1,12 @@
+timeout 5
+default 0
+
+title AstraOS
+root (hd0,0)
+kernel /boot/kernel.elf
+module /boot/initrd.img
+
+title AstraOS (Debug)
+root (hd0,0)
+kernel /boot/kernel.elf debug
+module /boot/initrd.img
